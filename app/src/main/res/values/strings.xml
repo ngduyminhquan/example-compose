@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">ExampleCompose</string>
+    <string name="channel_title">Channel</string>
+    <string name="channel_help">Open help</string>
+    <string name="channel_search_placeholder">Search</string>
+    <string name="channel_clear_search">Clear search</string>
+    <string name="channel_tab_all">All</string>
+    <string name="channel_tab_history">History</string>
+    <string name="channel_tab_categories">Categories</string>
+    <string name="channel_add_channel">Add Channel</string>
+    <string name="channel_favorite">Favorite</string>
+    <string name="channel_more_options">More options</string>
+    <string name="channel_empty_title">No channels available</string>
+    <string name="channel_empty_message">Import playlist to discover new channels</string>
+    <string name="channel_count">%1$d channels</string>
+    <string name="channel_added_message">Add channel coming soon</string>
+    <string name="channel_open_message">Opening %1$s</string>
+    <string name="channel_category_open_message">Opening %1$s</string>
+    <string name="channel_favorite_added_message">Saved to favorites</string>
+    <string name="channel_favorite_removed_message">Removed from favorites</string>
+    <string name="channel_more_options_message">More options for %1$s</string>
+    <string name="channel_recent_badge">Recent</string>
+    <string name="channel_categories_badge">Categories</string>
+    <string name="channel_all_badge">All channels</string>
+    <string name="channel_search_results_empty">No matching channels</string>
+    <string name="channel_search_results_message">Try another keyword</string>
+</resources>
