@@ -3,10 +3,9 @@
 Khi thiết kế và triển khai Data Layer (cụ thể là Repository Pattern), yêu cầu bắt buộc phải tuân theo các quy tắc sau:
 
 1. **Kiểu trả về (Return Type):** 
-   Tất cả các kết quả trả về từ các hàm trong Repository (ví dụ lời gọi API, truy vấn Database) cần được bọc trong một `sealed class` (hoặc `sealed interface`) đại diện cho Result. Result này bắt buộc phải bao gồm 3 trạng thái:
-   - `Success`: Trạng thái thành công, chứa dữ liệu trả về.
-   - `Error`: Trạng thái lỗi, chứa thông tin exception hoặc message lỗi.
-   - `Loading`: Trạng thái đang tải dữ liệu.
+   Tất cả các kết quả trả về từ các hàm trong Repository (ví dụ lời gọi API, truy vấn Database) cần được bọc trong một `sealed class` (hoặc `sealed interface`) đại diện cho Result. Result này bắt buộc phải bao gồm 3 trạng thái: `Success`, `Error`, và `Loading`.
+   - **Đối với các tác vụ 1-shot (gọi 1 lần rồi kết thúc):** Có thể trả về trực tiếp `DataResult<T>` thông qua `suspend fun`.
+   - **Đối với dữ liệu dạng List hoặc object cần cập nhật/lắng nghe realtime ngay trên màn hình:** Bắt buộc trả về `Flow<DataResult<T>>` để UI có thể lắng nghe và tự động phản hồi khi có sự thay đổi.
 
 2. **Dependency Injection (DI) cho Implementation:**
    - Khi inject implementation của Repository vào các layer khác (như ViewModel), cần tham khảo và ưu tiên sử dụng cơ chế DI hiện có trong dự án (ví dụ: Hilt, Dagger, Koin).
@@ -29,11 +28,11 @@ sealed class DataResult<out T> {
 
 // 2. Định nghĩa Interface cho Repository
 interface ExampleRepository {
-    // Trả về kết quả đơn lẻ (ví dụ: gọi API)
-    suspend fun fetchData(): DataResult<List<String>>
+    // Trả về kết quả đơn lẻ (tác vụ 1-shot, ví dụ: lấy chi tiết User từ API)
+    suspend fun getUserProfile(userId: String): DataResult<User>
     
-    // Trả về luồng dữ liệu liên tục (ví dụ: observe Database)
-    fun observeData(): Flow<DataResult<List<String>>>
+    // Trả về luồng dữ liệu liên tục (ví dụ: observe danh sách từ Database)
+    fun observeItems(): Flow<DataResult<List<String>>>
 }
 
 // 3. Triển khai Implementation của Repository
@@ -43,16 +42,16 @@ class ExampleRepositoryImpl(
     private val localDao: LocalDao
 ) : ExampleRepository {
 
-    override suspend fun fetchData(): DataResult<List<String>> {
+    override suspend fun getUserProfile(userId: String): DataResult<User> {
         return try {
-            val response = apiService.getData()
+            val response = apiService.getUser(userId)
             DataResult.Success(response)
         } catch (e: Exception) {
             DataResult.Error(e)
         }
     }
 
-    override fun observeData(): Flow<DataResult<List<String>>> {
+    override fun observeItems(): Flow<DataResult<List<String>>> {
         return localDao.observeItems()
             .map { items -> DataResult.Success(items) as DataResult<List<String>> }
             .onStart { emit(DataResult.Loading) }
