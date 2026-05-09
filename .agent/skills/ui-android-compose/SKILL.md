@@ -1,5 +1,5 @@
 ---
-name: jetpack-compose-ui
+name: ui-android-compose
 description: Kỹ năng chuyên biệt để xây dựng giao diện bằng Jetpack Compose, quản lý resources và tuân thủ Android best practices.
 ---
 # jetpack-compose-ui
@@ -22,7 +22,7 @@ Khi nhận yêu cầu xây dựng UI cho Android bằng Compose:
 
 | Rule | Do                                                                                                                                                   | Don't |
 |------|------------------------------------------------------------------------------------------------------------------------------------------------------|----- |
-| **Không hardcode giá trị** | Rút trích strings, colors, font, và dimensions ra các file tương ứng (`res/values/strings.xml`,`res/font` `Color.kt`, hoặc file constant).           | Viết cứng string (`"Hello"`), màu sắc (`Color(0xFF0000)`), hoặc kích thước trực tiếp trong UI code. |
+| **Không hardcode giá trị** | Rút trích strings, colors, fonts, và dimensions ra các file tương ứng (`res/values/strings.xml`, `res/font/`, `Color.kt`, hoặc file constant).           | Viết cứng string (`"Hello"`), màu sắc (`Color(0xFF0000)`), font, hoặc kích thước trực tiếp trong UI code. |
 | **Tái sử dụng Assets** | LUÔN tìm kiếm resources hiện có trong project (`drawable`, `colors`, `string`, `font`) trước khi thêm mới. Ưu tiên tái sử dụng design tokens có sẵn. | Tạo duplicate resources hoặc phớt lờ các assets đã có trong project. |
 | **Sử dụng màu xác định (Không dùng MaterialTheme)** | Define rõ ràng các màu sắc (có thể tạo file chứa constant màu) và set trực tiếp vào Composable.                                                      | Phụ thuộc vào MaterialTheme hoặc hardcode mã hex rải rác khắp nơi. |
 | **Sử dụng Icons** | Tìm kiếm icon phù hợp trong thư mục `drawable` trước. Nếu có thì dùng, nếu không có mới dùng đến `Icons` của compose material.                       | Luôn dùng `Icons` mặc định mà không kiểm tra `drawable` trước. |
@@ -47,8 +47,9 @@ Trước khi hoàn thành code Compose, hãy kiểm tra:
 - [ ] KHÔNG CÓ bất kỳ chuỗi text (string) nào bị hardcode. Mọi text đều dùng `stringResource()`.
 - [ ] KHÔNG CÓ mã màu (color) nào bị hardcode. Mọi màu đều lấy từ file định nghĩa màu sắc.
 - [ ] Kích thước (dp, sp) đã được tham chiếu từ resources nếu cần thiết.
+- [ ] Font chữ đã được tham chiếu từ hệ thống Typography hoặc resource chuẩn, không khởi tạo font trực tiếp bừa bãi.
 - [ ] Đã kiểm tra thư mục `res/drawable` để tìm icon phù hợp trước khi dùng `Icons` của Compose.
-- [ ] Đã kiểm tra thư mục `res/values/` để tái sử dụng ảnh/chuỗi đã có.
+- [ ] Đã kiểm tra thư mục `res/values/` và `res/font/` để tái sử dụng ảnh/chuỗi/font đã có.
 
 ### Kiến trúc & Hiệu năng
 - [ ] Các màn hình chính (Screen level) chỉ nhận UI State và truyền events cho ViewModel.
