@@ -259,7 +259,7 @@ These are frequently overlooked issues that make UI look unprofessional:
 | Rule | Do | Don't |
 |------|----|----- |
 | **No hardcoding** | Extract strings, colors, and dimensions to proper resource files/structures defined by the project's tech stack. | Hardcode strings, colors (e.g., `#FF0000`), or dimensions directly in the UI code. |
-| **Reuse existing assets** | Search the project for existing resources before adding new ones. Reuse them if available. | Create duplicate resources or ignore the project's existing design tokens and assets. |
+| **Reuse existing assets** | Search the project for existing resources (`drawable`, `colors`, `string` for Android) before adding new ones. Reuse them if available. | Create duplicate resources or ignore the project's existing design tokens and assets. |
 
 ---
 
@@ -294,7 +294,7 @@ Before delivering UI code, verify these items:
 
 ### Code Quality & Resources
 - [ ] No hardcoded strings, colors, or dimensions in the UI code
-- [ ] Project directories searched for existing resources to reuse
+- [ ] Project directories searched for existing resources (`drawable`, `colors`, `string` for Android) to reuse
 - [ ] All resources extracted to appropriate files based on tech stack
 
 ### Accessibility

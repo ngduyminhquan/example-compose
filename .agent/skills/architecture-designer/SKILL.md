@@ -23,7 +23,7 @@ Bạn PHẢI tạo một danh sách các công việc sau và hoàn thành chún
    - Các đặc tính chung nhất của Data Layer (VD: Local Database, Network, Cache...).
 5. **Đề xuất Cấu trúc & Interface** — Đưa ra bản nháp cấu trúc dự án (UI Layer, Data Layer). **Đặc biệt:** Định nghĩa trực tiếp (define thẳng) các Interface mà UI Layer sẽ gọi để lấy data từ Data Layer (Repository).
 6. **Trình bày Thiết kế** — Gửi cho người dùng xem xét bản nháp kiến trúc và các Interface.
-7. **Viết tài liệu Architecture Doc** — Lưu vào `docs/architecture/<topic>-architecture-YYYY-MM-DD.md` và commit.
+7. **Viết tài liệu Architecture Doc** — Lưu vào `docs/architecture/<topic>-architecture-YYYY-MM-DD.md`.
 8. **Người dùng đánh giá tài liệu** — Yêu cầu người dùng duyệt file trước khi kết thúc kỹ năng.
 
 ## Sơ đồ Quy trình (Process Flow)
@@ -97,7 +97,7 @@ digraph architecture_designer {
 **Cổng Đánh giá của Người dùng:**
 Sau khi viết xong tài liệu, hãy báo cáo:
 
-> "Tôi đã viết và commit tài liệu Thiết kế Kiến trúc tại `<đường-dẫn>`. Anh/chị vui lòng xem lại cấu trúc thư mục, thiết kế UI/Data Layer và các Interface. Hãy cho tôi biết nếu anh/chị cần điều chỉnh thêm trước khi chốt lại."
+> "Tôi đã viết tài liệu Thiết kế Kiến trúc tại `<đường-dẫn>`. Anh/chị vui lòng xem lại cấu trúc thư mục, thiết kế UI/Data Layer và các Interface. Hãy cho tôi biết nếu anh/chị cần điều chỉnh thêm trước khi chốt lại."
 
 Chờ người dùng phản hồi và chỉ kết thúc khi họ đồng ý.
 

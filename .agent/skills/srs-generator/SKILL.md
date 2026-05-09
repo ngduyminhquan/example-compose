@@ -24,7 +24,7 @@ Bạn PHẢI tạo một danh sách các công việc sau và hoàn thành chún
    - Các hành động của hệ thống (system action) trả về là gì (ví dụ: hiển thị thông báo, toast, chuyển màn hình, v.v.)?
 3. **Đề xuất 2-3 luồng chức năng/bố cục** — đưa ra các lựa chọn về cách bố trí và tương tác cùng với ưu nhược điểm.
 4. **Trình bày từng phần của SRS** — trình bày từng phần của tài liệu theo mức độ phức tạp, yêu cầu người dùng phê duyệt sau mỗi phần.
-5. **Viết tài liệu SRS** — lưu vào `docs/superpowers/srs/YYYY-MM-DD-<topic>-srs.md` và commit.
+5. **Viết tài liệu SRS** — lưu vào `docs/superpowers/srs/YYYY-MM-DD-<topic>-srs.md`.
 6. **Tự đánh giá tài liệu (Self-review)** — kiểm tra nhanh xem có placeholder, mâu thuẫn, hay có dính dáng đến technical/code hay không (xem bên dưới).
 7. **Người dùng đánh giá tài liệu** — yêu cầu người dùng xem lại file SRS trước khi kết thúc.
 
@@ -85,7 +85,6 @@ digraph srs_generator {
 **Tài liệu (Documentation):**
 
 - Viết bản đặc tả chức năng đã được duyệt vào `docs/srs/<topic>-srs-YYYY-MM-DD.md` (nếu người dùng có chỉ định đường dẫn khác thì ưu tiên đường dẫn của người dùng).
-- Commit tài liệu này vào git.
 
 **Tự kiểm tra tài liệu (Spec Self-Review):**
 
@@ -101,7 +100,7 @@ Sửa trực tiếp trong file. Không cần lặp lại quá trình review — 
 **Cổng Đánh giá của Người dùng:**
 Sau khi viết xong tài liệu, yêu cầu người dùng xem lại file trước khi tiếp tục:
 
-> "Tôi đã viết và commit tài liệu SRS tại `<đường-dẫn>`. Anh/chị vui lòng xem lại và cho biết có cần thay đổi gì trước khi chúng ta chuyển sang các bước tiếp theo không."
+> "Tôi đã viết tài liệu SRS tại `<đường-dẫn>`. Anh/chị vui lòng xem lại và cho biết có cần thay đổi gì trước khi chúng ta chuyển sang các bước tiếp theo không."
 
 Đợi phản hồi của người dùng. Nếu họ yêu cầu thay đổi, hãy thực hiện và quay lại vòng review. Khi họ đồng ý, bạn đã hoàn thành kỹ năng.
 
