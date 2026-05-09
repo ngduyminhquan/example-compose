@@ -4,7 +4,7 @@ description: Kỹ năng chuyên biệt để xây dựng giao diện bằng Andr
 ---
 # android-xml-ui
 
-Kỹ năng này chuyên dùng cho việc xây dựng (implement) giao diện người dùng (UI) bằng XML Layout trong Android. 
+Kỹ năng này chuyên dùng cho việc xây dựng (implement) giao diện người dùng (UI) bằng XML Layout trong Android.
 Nó kế thừa các nguyên tắc thiết kế UI/UX từ `ui-ux-pro-max` nhưng tập trung vào cách tổ chức code XML, quản lý resources và best practices đặc thù của hệ thống View truyền thống trên Android.
 
 ## 1. Luồng làm việc (Workflow)
@@ -23,9 +23,9 @@ Khi nhận yêu cầu xây dựng UI cho Android bằng XML:
 | Rule | Do                                                                                                                                                   | Don't |
 |------|------------------------------------------------------------------------------------------------------------------------------------------------------|----- |
 | **Không hardcode giá trị** | Rút trích strings (`@string/...`), colors (`@color/...`), dimensions (`@dimen/...`), fonts (`@font/...`) ra các file XML tương ứng trong thư mục `res/values/` và `res/font/`.           | Viết cứng string (`android:text="Hello"`), màu sắc (`android:textColor="#FF0000"`), hoặc kích thước (`android:layout_width="100dp"`) trực tiếp trong XML. |
-| **Tái sử dụng Assets** | LUÔN tìm kiếm resources hiện có trong project (`drawable`, `colors`, `strings`, `dimens`, `styles`, `fonts`) trước khi thêm mới. | Tạo duplicate resources hoặc phớt lờ các assets đã có trong project. |
+| **Tái sử dụng Assets** | LUÔN tìm kiếm resources hiện có trong project (`drawable`, `colors`, `strings`, `dimens`, `styles`, `fonts`) trước. Hạn chế dùng trực tiếp resource mặc định của Android (`@android:color/...`, `@android:dimen/...`), chỉ dùng khi không có resource tương đương trong project. | Tạo duplicate resources hoặc ưu tiên dùng resource của Android (`@android:color/black`) thay vì design system của project. |
 | **Sử dụng Styles & Themes** | Gom nhóm các thuộc tính chung (font, màu chữ, background) thành Style (`<style>`) và áp dụng cho View (`style="@style/..."`).                               | Lặp lại cùng một tập hợp thuộc tính cho nhiều View giống nhau trong layout. |
-| **Sử dụng Drawable/Icons** | Tìm kiếm icon/drawable phù hợp trong thư mục `res/drawable` trước. Sử dụng Vector Drawable thay vì ảnh PNG/JPEG nếu có thể.                       | Thêm resource ảnh bitmap mới khi đã có Vector Drawable tương đương hoặc sử dụng sai định dạng hình ảnh. |
+| **Sử dụng Drawable/Icons** | Tìm kiếm icon/drawable phù hợp trong thư mục `res/drawable` của project trước. Hạn chế dùng icon mặc định của Android (`@android:drawable/...`). Sử dụng Vector Drawable thay vì ảnh bitmap. | Dùng thẳng icon của Android mà không kiểm tra, hoặc thêm resource ảnh bitmap mới khi đã có Vector Drawable. |
 
 ## 3. Android XML Best Practices
 
@@ -46,6 +46,7 @@ Trước khi hoàn thành code XML Layout, hãy kiểm tra:
 - [ ] KHÔNG CÓ mã màu (hex) nào bị hardcode. Mọi màu đều dùng `@color/...`.
 - [ ] Kích thước (dp, sp) đã được tham chiếu từ `@dimen/...` (hoặc định nghĩa trong style chung).
 - [ ] Font chữ đã được tham chiếu từ `@font/...` (ưu tiên định nghĩa trong `<style>` chung).
+- [ ] Đã ưu tiên sử dụng resource của project (icon, color, dimen) thay vì dùng resource mặc định của Android (`@android:drawable/...`, `@android:color/...`).
 - [ ] Đã kiểm tra thư mục `res/drawable`, `res/values/` và `res/font/` để tái sử dụng assets/styles/fonts đã có.
 
 ### Kiến trúc Layout & Hiệu năng

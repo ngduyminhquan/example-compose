@@ -4,7 +4,7 @@ description: Kỹ năng chuyên biệt để xây dựng giao diện bằng Jetp
 ---
 # jetpack-compose-ui
 
-Kỹ năng này chuyên dùng cho việc xây dựng (implement) giao diện người dùng (UI) bằng Jetpack Compose trong Android. 
+Kỹ năng này chuyên dùng cho việc xây dựng (implement) giao diện người dùng (UI) bằng Jetpack Compose trong Android.
 Nó kế thừa các nguyên tắc thiết kế UI/UX từ `ui-ux-pro-max` nhưng tập trung vào cách tổ chức code, quản lý resources và best practices đặc thù của Jetpack Compose.
 
 ## 1. Luồng làm việc (Workflow)
