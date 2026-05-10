@@ -24,9 +24,11 @@ description: Workflow chuẩn dành cho Antigravity để xây dựng một tín
 ### Bước 2: Nhận Thông Tin Đầu Vào (Design / Requirement)
 1. Hỏi User cung cấp design (ảnh / thiết kế Figma) và/hoặc văn bản mô tả màn hình.
 2. Tổng hợp lại tất cả thông tin đầu vào.
-3. Tạo file `input_<feature_name>.md` tại folder `docs/inputs/` và lưu toàn bộ yêu cầu, mô tả của User vào file này.
-4. Đánh dấu hoàn thành Bước 2 trong file tiến độ.
-5. Thông báo cho User nội dung file input và chờ User xác nhận.
+3. Nếu User cung cấp ảnh: Lưu file ảnh vào một thư mục thích hợp (ví dụ: `docs/inputs/images/`) và nhúng (embed) ảnh đó vào file input bằng cú pháp markdown (VD: `![Design](đường_dẫn_ảnh)`). Các bước sau sẽ sử dụng chính ảnh này.
+4. Nếu User cung cấp link Figma: Chèn trực tiếp link Figma vào file input.
+5. Tạo file `input_<feature_name>.md` tại folder `docs/inputs/` và lưu toàn bộ nội dung yêu cầu, mô tả, hình ảnh và link của User vào file này.
+6. Đánh dấu hoàn thành Bước 2 trong file tiến độ.
+7. Thông báo cho User nội dung file input và chờ User xác nhận.
 
 ### Bước 3: Tạo Tài Liệu Đặc Tả Yêu Cầu (SRS)
 1. Đọc nội dung file `input_<feature_name>.md` đã tạo ở Bước 2.
