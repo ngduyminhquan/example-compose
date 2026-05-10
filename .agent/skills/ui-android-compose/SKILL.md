@@ -23,9 +23,9 @@ Khi nhận yêu cầu xây dựng UI cho Android bằng Compose:
 | Rule | Do                                                                                                                                                   | Don't |
 |------|------------------------------------------------------------------------------------------------------------------------------------------------------|----- |
 | **Không hardcode giá trị** | Rút trích strings, colors, fonts, và dimensions ra các file tương ứng (`res/values/strings.xml`, `res/font/`, `Color.kt`, hoặc file constant).           | Viết cứng string (`"Hello"`), màu sắc (`Color(0xFF0000)`), font, hoặc kích thước trực tiếp trong UI code. |
-| **Tái sử dụng Assets** | LUÔN tìm kiếm resources hiện có trong project (`drawable`, `colors`, `string`, `font`) trước khi thêm mới. Ưu tiên tái sử dụng design tokens có sẵn. | Tạo duplicate resources hoặc phớt lờ các assets đã có trong project. |
+| **Tái sử dụng Assets & Resource** | **HẠN CHẾ TỐI ĐA VIỆC SỬ DỤNG ICON/STRING/COLOR/DIMEN CÓ SẴN CỦA ANDROID. DUYỆT QUA CÁC THƯ MỤC RES TRONG PROJECT ĐỂ TÌM TÀI NGUYÊN PHÙ HỢP TRƯỚC. NẾU CÓ THÌ DÙNG, KHÔNG CÓ THÌ MỚI ĐƯỢC DÙNG CỦA ANDROID.** | Dùng thẳng icon/color/string của Android/Material mà không thèm kiểm tra tài nguyên project. |
 | **Sử dụng màu xác định (Không dùng MaterialTheme)** | Define rõ ràng các màu sắc (có thể tạo file chứa constant màu) và set trực tiếp vào Composable.                                                      | Phụ thuộc vào MaterialTheme hoặc hardcode mã hex rải rác khắp nơi. |
-| **Sử dụng Icons** | Tìm kiếm icon phù hợp trong thư mục `drawable` trước. Nếu có thì dùng, nếu không có mới dùng đến `Icons` của compose material.                       | Luôn dùng `Icons` mặc định mà không kiểm tra `drawable` trước. |
+| **Sử dụng Icons** | **BẮT BUỘC** duyệt tìm icon phù hợp trong thư mục `drawable` trước. Chỉ khi nào THẬT SỰ KHÔNG CÓ mới dùng đến `Icons` của compose material/Android mặc định. | Luôn dùng `Icons.Default...` hoặc `@android:drawable/...` mà không kiểm tra `drawable`. |
 
 ## 3. Jetpack Compose Best Practices
 
